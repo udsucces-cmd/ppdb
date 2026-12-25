@@ -1,0 +1,15 @@
+{
+  "name": "ppdb-sekolah",
+  "version": "1.0.0",
+  "description": "Portal penerimaan murid untuk satu sekolah",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "simulasi": "node tools/beban.mjs",
+    "backup": "node tools/backup.mjs"
+  },
+  "dependencies": { "pdf-lib": "1.17.1", "sharp": "0.35.6" }
+}

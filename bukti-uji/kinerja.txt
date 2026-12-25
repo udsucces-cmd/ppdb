@@ -1,0 +1,30 @@
+PPDB Online · Pengukuran lokal · 25 Desember 2026
+
+Metode
+Node.js 22.22.3 menjalankan tools/beban.mjs pada Windows dengan SQLite lokal.
+100 sesi wali fiktif aktif. Setiap 10 detik satu gelombang berisi
+50 pembacaan data keluarga dan 50 penyimpanan draf dikirim bersama.
+Pengukuran mencakup perjalanan HTTP di loopback dan pemrosesan server.
+Login dua gelombang dilakukan di awal dan dikecualikan dari pengukuran.
+p95 adalah waktu yang mencakup 95% permintaan pada masing-masing jenis.
+
+Uji 15 menit
+Mulai 09.50.52 WITA, berakhir sekitar 10.05.53 WITA.
+Durasi 900.003 detik. Total 9000 permintaan, 0 galat.
+Baca status    4500 permintaan    p95 546 ms
+Simpan draf    4500 permintaan    p95 547 ms
+Kedua nilai di bawah target 2.000 ms pada lingkungan uji ini.
+Keluaran program
+{"seconds":900.003,"count":100,"errors":0,"family":{"n":4500,"p95":546},"save":{"n":4500,"p95":547}}
+
+Uji ulang singkat dari salinan akhir di Documents\ppdb\ppdb-web
+Durasi 20,007 detik. 100 sesi, 200 permintaan, 0 galat.
+Baca status    100 permintaan    p95 463 ms
+Simpan draf    100 permintaan    p95 463 ms
+
+Pengukuran 15 menit dijalankan pada versi simulasi selama penyelesaian
+fitur lain. Pengukuran singkat dilakukan sesudah penyalinan proyek akhir.
+Uji memakai draf kecil di basis data sementara dan mode simulasi. Durasi
+unggah, pemindaian dokumen, trafik publik, cadangan mode sekolah, DNS,
+pengiriman OTP dan jaringan seluler tidak terukur. Ulangi pada server
+tujuan dengan ukuran data dan beban puncak sekolah sebelum dibuka.

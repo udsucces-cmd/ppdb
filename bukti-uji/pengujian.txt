@@ -1,0 +1,57 @@
+(node:31592) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ U01 · Mode portal menolak draf, unggahan dan pengiriman lokal (16.8774ms)
+✔ U02 · Respons simpan terputus, permintaan ulang tidak mengubah draf anak pertama (0.7921ms)
+✔ U03 · Tolak tanpa persetujuan, data tak diminta, metadata berkas salah dan ukuran berlebih (1.1729ms)
+✔ U04 · Kirim ulang dengan versi asal mengembalikan satu nomor, termasuk sesudah tutup (1.6494ms)
+✔ U05 · Batas 15.00 dan 17.00, hanya isian dan berkas yang ditandai dapat dikoreksi (2.4535ms)
+✔ U06 · Dua verifikator menilai versi identik, hanya keputusan pertama disimpan (0.9052ms)
+✔ U07 · Wali lain, admin, pendamping dan kepala tidak dapat membaca atau mengubah pengajuan (0.8235ms)
+✔ Identitas unik tertahan tanpa menyebut keluarga lain, kemiripan memerlukan peninjauan petugas (1.3997ms)
+✔ Loket hanya dapat mengisi draf yang diizinkan selama 15 menit, persetujuan tetap dari wali (2.0395ms)
+✔ Keberatan diterima membatalkan persetujuan hasil tertunda dan menjaga keputusan lama (2.5553ms)
+✔ Penggantian jalur melepaskan dokumen bernama berbeda dengan kunci sama (0.3591ms)
+✔ Pengajuan sah tetap diterima sebelum jam tutup ketika usulan seleksi sudah dikunci (0.5417ms)
+✔ U03 · Isi PNG palsu tidak lolos pemeriksaan meski nama dan tipe benar (8.6586ms)
+✔ U04/U07 · Unduhan ulang PDF identik dan tautan berkas keluarga lain ditolak tanpa detail (35.5742ms)
+✔ Retensi mengikuti tenggat terlama, menghapus semua versi berkas, lalu menyisakan rekap anonim (2.5372ms)
+✔ U03/U04/U06/U07 · HTTP dan SQLite dengan dua keluarga dan dua verifikator (521.7731ms)
+✔ U05/U07 · Penggantian berkas dan isian baru hanya terlihat petugas setelah dikirim ulang (1.6735ms)
+✔ Keberatan setelah perbaikan kedaluwarsa membuka pemeriksaan atas pengajuan terakhir yang dikirim (1.1467ms)
+(node:39912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Pemulihan salinan daring mencakup bukti yang sudah terbit, berkas privat dan draf terakhir (116.465ms)
+ℹ Pemulihan hingga pemeriksaan dua pengajuan dan PDF selesai dalam 17.3 ms.
+✔ Retensi cadangan hanya menghapus salinan kedaluwarsa dari instalasi yang sama (114.9233ms)
+✔ Perintah create dan restore memisahkan kunci, menolak mode berbeda dan direktori berisi (42.0444ms)
+(node:20604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ F01 • urutan waktu, tautan, jumlah kuota, duplikasi jalur, dan periode berikutnya (2.1894ms)
+✔ U01 • Perubahan mode wajib disetujui, wali diberi tahu, portal tidak menerima berkas atau menerbitkan nomor (478.5655ms)
+✔ F02 • OTP sekali pakai, pengalihan akses setelah pemeriksaan dan pencabutan semua sesi lama (406.2452ms)
+✔ F12 • akses petugas dicabut langsung, pembatasan kode dan asal permintaan (653.2969ms)
+✔ F12 • mode sekolah tidak mengirim kode melalui respons maupun log dan sesi petugas berakhir (171.5141ms)
+✔ F01 • pengusul yang berganti peran tidak dapat menyetujui usulnya sendiri (0.4348ms)
+✔ F12 • salinan otomatis harian tidak menghapus cadangan manual (142.9262ms)
+(node:35208) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ U08 • Seri di batas kuota, urutan ganda, kuota, dan identitas dua jalur ditahan (12.7468ms)
+✔ U09 • Daftar privat, keputusan orang kedua, revisi wajib disahkan ulang sebelum terbit (1.3293ms)
+✔ U10 • Kehadiran tidak menerbitkan bukti tanpa pemeriksaan asli oleh verifikator (10.0289ms)
+✔ U11 • Dua petugas memakai versi kursi yang sama, hanya cadangan sah pertama mendapat alokasi (2.4933ms)
+✔ U12 • 30 kursi aktif setelah mundur dan diganti, kedua keputusan tercatat (4.7508ms)
+✔ U08–U09 • Antrean tertunda dan perubahan aturan membatalkan pengesahan (0.4163ms)
+✔ F11 • Akses laporan, draf dikecualikan, rumus CSV dinetralkan (2.9943ms)
+✔ U09–U11 HTTP • Publikasi, dua sesi panitia serentak, notifikasi tunggal dan bukti PDF (562.081ms)
+✔ F07 • Keberatan pascaterbit tidak mengubah bukti selesai atau membuka hasil usulan (3.2824ms)
+✔ F07 • Pelepasan dibekukan, urutan cadangan dan versi keputusan diperiksa ulang (1.4868ms)
+✔ F07 • Riwayat pelepasan tidak memberikan kursi kedua saat diganti dan ditetapkan ulang (0.8236ms)
+✔ F07 • Keberatan tepat waktu dapat menambah peserta terverifikasi ke kursi kosong dengan tenggat baru (1.004ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2360.3293
