@@ -1,0 +1,13 @@
+data/
+data-demo/
+backups/
+bukti-uji/
+dev/
+test/
+*.key
+*.sqlite*
+*.pem
+.env*
+dist/
+.git/
+*.cmd

@@ -27,7 +27,9 @@ export function toast(message,kind='success'){
   timer=setTimeout(()=>{el.hidden=true},4200)
 }
 export function go(page){location.hash=page}
-async function request(action,data){
+const cloud=document.documentElement.hasAttribute('data-cloud')
+async function request(action,data,file){
+  if(cloud)return (await import('./simulation.js')).request(action,data,file)
   let response
   try{
     response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,action}),signal:AbortSignal.timeout(action==='upload'?60000:18000)})
@@ -42,6 +44,7 @@ async function request(action,data){
 }
 export async function api(action,data={}){return (await request(action,data)).json()}
 export async function upload(data,file){
+  if(cloud)return (await request('upload',data,file)).json()
   const bytes=await new Promise((resolve,reject)=>{
     const reader=new FileReader()
     reader.onerror=()=>reject(Error('Berkas tidak terbaca.'))
@@ -65,6 +68,16 @@ export async function download(kind,id,doc=''){
   const win=kind==='doc'?window.open('about:blank','_blank'):null
   if(win)win.opener=null
   try{
+    if(cloud){
+      const r=await request('link',{kind,id,doc})
+      const blob=await r.blob()
+      if(win){
+        const url=URL.createObjectURL(blob)
+        win.location.replace(url)
+        setTimeout(()=>URL.revokeObjectURL(url),60000)
+      }else save(r,blob)
+      return
+    }
     const {url}=await api('link',{kind,id,doc})
     if(win){win.location.replace(url);return}
     const r=await fetch(url)

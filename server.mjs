@@ -3,15 +3,12 @@ import https from 'node:https'
 import {readFileSync,existsSync,statSync} from 'node:fs'
 import {join,extname,resolve} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
-import {initialState,period,track,check,fail,id} from './lib/core.mjs'
+import {initialState,period,check,fail} from './lib/core.mjs'
 import {saveBackup} from './tools/backup.mjs'
 import {store} from './lib/store.mjs'
-import {authentication,safeUser,seed} from './lib/auth.mjs'
-import {configuration,advance} from './lib/config.mjs'
-import {authorize,retrieve,receipt,validateUpload} from './lib/files.mjs'
-import {applications,tickApplications} from './lib/applications.mjs'
-import {selection,tick} from './lib/selection.mjs'
-import {retain} from './lib/retention.mjs'
+import {authentication,seed} from './lib/auth.mjs'
+import {retrieve,receipt,validateUpload} from './lib/files.mjs'
+import {service} from './lib/service.mjs'
 
 const base=fileURLToPath(new URL('.',import.meta.url))
 const kinds={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.woff2':'font/woff2','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8'}
@@ -72,47 +69,7 @@ export function createApp({demo=true,dir=join(base,demo?'data-demo':'data'),cloc
     }
     return scheduled
   }
-  function update(s,db,now){
-    advance(s,now)
-    tickApplications(s,now)
-    tick(s,now)
-    if(!s.lastRetention||now-s.lastRetention>=86400000){
-      retain(s,now,db.remove)
-      s.lastRetention=now
-    }
-    for(const [k,l] of links)if(l.until<=now)links.delete(k)
-  }
-  function dispatch(c,db){
-    const {s,user,now,action,b,key}=c
-    const p=period(s)
-    if(action==='context'){
-      if(p.setup&&user?.role!=='admin')return {demo,now,user:safeUser(user),setup:true}
-      return {demo,now,p,periods:user?s.periods:[p],user:safeUser(user),inbox:user?.role==='wali'?s.inbox.filter(i=>i.owner===user.id).reverse():[]}
-    }
-    const sign=auth.run(c)
-    if(sign)return sign
-    check(user,'Masuk kembali untuk melanjutkan.',401)
-    const config=configuration(c)
-    if(config)return config
-    if(action==='link'){
-      const target=authorize(s,user,b)
-      const code=id()
-      links.set(code,{target,kind:b.kind,id:b.id,doc:b.doc,key,until:now+60000})
-      return {url:'/unduh/'+code}
-    }
-    check(!p.setup,'Konfigurasi sekolah belum disahkan.',403)
-    if(['consent','upload','save','submit','assist'].includes(action))check(p.mode==='local','Gunakan portal daerah.',403)
-    const result=applications(c)??selection(c)
-    check(result!==undefined,'Layanan tidak ditemukan.',404)
-    if(c.file&&result.app?.docs?.[b.doc]?.id===c.file.id)db.put(c.file.id,c.bytes)
-    if(action==='submit'||action==='inspectOriginals'){
-      const a=s.apps.find(item=>item.id===b.id)
-      const cfg=period(s,a.period)
-      const k=action==='submit'?'proofInfo':'registrationInfo'
-      a[k]??={school:cfg.school,zone:cfg.zone,year:cfg.year,track:track(cfg,a.track).name,name:a.name}
-    }
-    return result
-  }
+  const {update,dispatch}=service({auth,links,demo})
   async function handler(req,res){
     for(const [name,value] of Object.entries(security))res.setHeader(name,value)
     if(!demo)res.setHeader('Strict-Transport-Security','max-age=31536000')

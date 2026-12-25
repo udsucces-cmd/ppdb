@@ -9,3 +9,6 @@ test/uji-ppdb-*/
 *.sqlite*
 .env
 *.log
+dist/
+.vercel/
+.env.*

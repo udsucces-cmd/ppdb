@@ -230,3 +230,4 @@ th{background:var(--bg);white-space:nowrap;font-size:.85rem}
   .fact{padding-inline:9px}
   .fact strong{font-size:.8rem}
 }
+.sim-note{background:#eaf2ff;color:#164592;text-align:center;padding:6px 12px;font-size:.79rem;font-weight:650;line-height:1.5}

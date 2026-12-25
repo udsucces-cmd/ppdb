@@ -1,5 +1,14 @@
 # PPDB Online untuk satu sekolah
 
+## Simulasi di Vercel
+
+Deployment Vercel memakai konfigurasi `vercel.json`. Perintah `node tools/build-vercel.mjs` menyiapkan aset di `dist`. Fungsi `api/ppdb.js` menjalankan alur penerimaan yang sama dengan server lokal, dengan mode simulasi tetap aktif. Alur ini hanya untuk data fiktif.
+
+- Gunakan satu alamat situs dan satu profil peramban untuk mencoba wali dan petugas secara bergantian. Pilih **Keluar**, lalu buka **Masuk petugas**. Profil peramban, perangkat, atau domain lain memiliki simulasi sendiri.
+- Status simulasi disimpan di IndexedDB dalam bentuk terenkripsi, dengan kunci pada cookie profil tersebut. Berkas contoh divalidasi di peramban dan disimpan lokal. Fungsi menerima isian simulasi dan metadata dokumen. Kode uji muncul di layar.
+- Menghapus data situs atau kehilangan cookie bisa menghilangkan akses ke simulasi ini. Cadangan SQLite, pemindaian antivirus eksternal dan pengiriman kode email hanya berlaku untuk server sekolah yang dikonfigurasi terpisah. Situs Vercel ini tidak dapat menjadi tempat pengumpulan data anak sungguhan.
+- Jalankan `npm test` untuk memeriksa logika bersama dan isolasi simulasi. Panduan server Node dan basis data di bawah berlaku untuk instalasi mandiri.
+
 **Status saat ini — simulasi lokal.** Hanya gunakan data fiktif. Identitas SMP Nusantara, alamat, kontak, 120 kursi, empat jalur, waktu WITA, tahun ajaran dan persyaratan adalah contoh. Berkas dan akun sekolah sebenarnya harus menggunakan lingkungan terpisah.
 
 ## Mencoba di komputer ini
